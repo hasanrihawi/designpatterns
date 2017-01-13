@@ -1,0 +1,8 @@
+Bridge Pattern: consists of
+- Interface that has spesific actions to do (IReportAdapter)
+- Deferent immplementations of the previous interface (PDFReportAdapter, CSVReportAdapter, ...)
+- Class that is specialized of unique job (DataRender, ReportExporter, ...) 
+  * Accept the IReportAdapter interface in the constructor
+  * Define list of puplic actions that cover the interface actions
+
+
