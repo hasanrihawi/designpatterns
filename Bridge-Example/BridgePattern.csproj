@@ -8,8 +8,8 @@
     <ProjectGuid>{E0E011D0-33B6-4F99-AB73-5357439C9CCD}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Bridge_Example</RootNamespace>
-    <AssemblyName>Bridge-Example</AssemblyName>
+    <RootNamespace>BridgePattern</RootNamespace>
+    <AssemblyName>BridgePattern</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <TargetFrameworkProfile>Client</TargetFrameworkProfile>
     <FileAlignment>512</FileAlignment>

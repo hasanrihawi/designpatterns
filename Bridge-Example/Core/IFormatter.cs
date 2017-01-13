@@ -1,4 +1,4 @@
-namespace Bridge_Example
+namespace BridgePattern
 {
     public interface IFormatter
     {

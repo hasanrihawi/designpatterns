@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Bridge_Example
+namespace BridgePattern
 {
     public class TermPaper : Manuscript
     {

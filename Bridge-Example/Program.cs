@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Bridge_Example
+namespace BridgePattern
 {
     class Program
     {

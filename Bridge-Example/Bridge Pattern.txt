@@ -1,8 +1,66 @@
 Bridge Pattern: consists of
-- Interface that has spesific actions to do (IReportAdapter)
-- Deferent immplementations of the previous interface (PDFReportAdapter, CSVReportAdapter, ...)
-- Class that is specialized of unique job (DataRender, ReportExporter, ...) 
-  * Accept the IReportAdapter interface in the constructor
-  * Define list of puplic actions that cover the interface actions
+- formatter interface (IFormatter) 
+- different formatter immplementation
+- an abstract class that accept formatter interface
+- different immplementaion for the abstract class all of them can work with any formatter that we have 
+- the idea is to decouple the main types from the way of formatting
 
 
+    public interface IFormatter
+    {
+        string Format(string key, string value);
+    }
+
+	public class BackwardsFormatter : IFormatter
+    {
+        public string Format(string key, string value)
+        {
+            return $"{key}: {new string(value.Reverse().ToArray())}";
+        }
+    }
+
+	public abstract class Manuscript
+    {
+        protected readonly IFormatter formatter;
+
+        protected Manuscript(IFormatter formatter)
+        {
+            this.formatter = formatter;
+        }
+
+        public abstract void Print();
+    }
+
+	public class Book : Manuscript
+    {
+        public Book(IFormatter formatter) : base(formatter)
+        {
+        }
+
+        public string Title { get; set; }
+        public string Author { get; set; }
+        public string Text { get; set; }
+
+        public override void Print()
+        {
+            Console.WriteLine(formatter.Format("Title", Title));
+            Console.WriteLine(formatter.Format("Author", Author));
+            Console.WriteLine(formatter.Format("Text", Text));
+            Console.WriteLine();
+        }
+    }
+
+    List<Manuscript> documents = new List<Manuscript>();
+    var formatter = new BackwardsFormatter();
+
+    var faq = new FAQ(formatter);
+    documents.Add(faq);
+
+    var book = new Book(formatter);
+    documents.Add(book);
+
+    var paper = new TermPaper(formatter);
+    documents.Add(paper);
+
+	foreach(var doc in documents)
+        doc.Print();
