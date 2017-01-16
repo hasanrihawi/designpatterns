@@ -1,0 +1,6 @@
+Builder Pattern: consists of
+- abstract builder class that is related to an entity in the system (SandwichBuilder) contain abstract methods 
+  that every builder should immplement
+- different immplementations for the abstract class
+- the entity model will have create method that accept SandwichBuilder as parameter and return the created entity (Sandwich)
+

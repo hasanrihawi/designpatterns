@@ -1,0 +1,1 @@
+C:\Users\h.rihawi\Downloads\patterns-library\design-patterns-builder-exercise-files\demos\after\BuilderDemo\BuilderDemo\obj\x86\Debug\BuilderDemo.csprojResolveAssemblyReference.cache
