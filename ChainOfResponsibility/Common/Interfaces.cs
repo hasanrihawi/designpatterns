@@ -2,17 +2,17 @@
 
 namespace ApprovalCommon
 {
-    public interface IExpenseReport
+    public interface IEvent
     {
         Decimal Total { get; }
     }
 
-    public interface IExpenseApprover
+    public interface IHandle
     {
-        ApprovalResponse ApproveExpense(IExpenseReport expenseReport);
+        HandleResponse Handle(IEvent eventInfo);
     }
 
-    public enum ApprovalResponse
+    public enum HandleResponse
     {
         Denied,
         Approved,

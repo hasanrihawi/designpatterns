@@ -45,8 +45,8 @@
   <ItemGroup>
     <Compile Include="MainApp.cs" />
     <Compile Include="Common\ConsoleInput.cs" />
-    <Compile Include="Common\Employee.cs" />
-    <Compile Include="Common\ExpenseReport.cs" />
+    <Compile Include="Common\UIElement.cs" />
+    <Compile Include="Common\InfoUpdatedEvent.cs" />
     <Compile Include="Common\Interfaces.cs" />
     <Compile Include="EndOfChainExpenseHandler.cs" />
     <Compile Include="ExpenseHandler.cs" />

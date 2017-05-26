@@ -3,7 +3,7 @@ using ApprovalCommon;
 
 namespace Approval
 {
-    class EndOfChainExpenseHandler : IExpenseHandler
+    class EndOfChainExpenseHandler : IInfoUpdatedHandler
     {
         private EndOfChainExpenseHandler() { }
 
@@ -12,12 +12,12 @@ namespace Approval
             get { return _instance; }
         }
 
-        public ApprovalResponse Approve(IExpenseReport expenseReport)
+        public HandleResponse Handle(IEvent expenseReport)
         {
-            return ApprovalResponse.Denied;
+            return HandleResponse.Denied;
         }
 
-        public void RegisterNext(IExpenseHandler next)
+        public void RegisterNext(IInfoUpdatedHandler next)
         {
             throw new InvalidOperationException("End of chain handler must be the end of the chain!");
         }

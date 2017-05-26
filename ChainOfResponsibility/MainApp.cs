@@ -7,10 +7,10 @@ namespace Approval
     {
         static void Main()
         {
-            ExpenseHandler william = new ExpenseHandler(new Employee("William Worker", Decimal.Zero));
-            ExpenseHandler mary = new ExpenseHandler(new Employee("Mary Manager", new Decimal(1000)));
-            ExpenseHandler victor = new ExpenseHandler(new Employee("Victor Vicepres", new Decimal(5000)));
-            ExpenseHandler paula = new ExpenseHandler(new Employee("Paula President", new Decimal(20000)));
+            InfoUpdatedHandler william = new InfoUpdatedHandler(new UIElement("William Worker", 0));
+            InfoUpdatedHandler mary = new InfoUpdatedHandler(new UIElement("Mary Manager", 1000));
+            InfoUpdatedHandler victor = new InfoUpdatedHandler(new UIElement("Victor Vicepres", 5000));
+            InfoUpdatedHandler paula = new InfoUpdatedHandler(new UIElement("Paula President", 20000));
 
             william.RegisterNext(mary);
             mary.RegisterNext(victor);
@@ -19,9 +19,7 @@ namespace Approval
             Decimal expenseReportAmount;
             if (ConsoleInput.TryReadDecimal("Expense report amount:", out expenseReportAmount))
             {
-                IExpenseReport expense = new ExpenseReport(expenseReportAmount);
-
-                ApprovalResponse response = william.Approve(expense);
+                HandleResponse response = william.Handle(new InfoUpdatedEvent(expenseReportAmount));
 
                 Console.WriteLine("The request was {0}.", response);
                 Console.ReadKey();

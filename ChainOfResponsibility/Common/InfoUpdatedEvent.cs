@@ -2,9 +2,9 @@
 
 namespace ApprovalCommon
 {
-    public class ExpenseReport : IExpenseReport
+    public class InfoUpdatedEvent : IEvent
     {
-        public ExpenseReport(Decimal total)
+        public InfoUpdatedEvent(decimal total)
         {
             Total = total;
         }

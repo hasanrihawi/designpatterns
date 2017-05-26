@@ -2,38 +2,38 @@
 
 namespace Approval
 {
-    interface IExpenseHandler
+    interface IInfoUpdatedHandler
     {
-        ApprovalResponse Approve(IExpenseReport expenseReport);
-        void RegisterNext(IExpenseHandler next);
+        HandleResponse Handle(IEvent expenseReport);
+        void RegisterNext(IInfoUpdatedHandler next);
     }
 
-    class ExpenseHandler : IExpenseHandler
+    class InfoUpdatedHandler : IInfoUpdatedHandler
     {
-        public ExpenseHandler(IExpenseApprover expenseApprover)
+        public InfoUpdatedHandler(IHandle expenseApprover)
         {
             _approver = expenseApprover;
             _next = EndOfChainExpenseHandler.Instance;
         }
 
-        public ApprovalResponse Approve(IExpenseReport expenseReport)
+        public HandleResponse Handle(IEvent expenseReport)
         {
-            ApprovalResponse response = _approver.ApproveExpense(expenseReport);
+            HandleResponse response = _approver.Handle(expenseReport);
 
-            if (response == ApprovalResponse.BeyondApprovalLimit)
+            if (response == HandleResponse.BeyondApprovalLimit)
             {
-                return _next.Approve(expenseReport);
+                return _next.Handle(expenseReport);
             }
 
             return response;
         }
 
-        public void RegisterNext(IExpenseHandler next)
+        public void RegisterNext(IInfoUpdatedHandler next)
         {
             _next = next;
         }
 
-        private readonly IExpenseApprover _approver;
-        private IExpenseHandler _next;
+        private readonly IHandle _approver;
+        private IInfoUpdatedHandler _next;
     }
 }

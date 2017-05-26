@@ -2,9 +2,9 @@
 
 namespace ApprovalCommon
 {
-    public class Employee : IExpenseApprover
+    public class UIElement : IHandle
     {
-        public Employee(string name, Decimal approvalLimit)
+        public UIElement(string name, Decimal approvalLimit)
         {
             Name = name;
             _approvalLimit = approvalLimit;
@@ -12,11 +12,11 @@ namespace ApprovalCommon
 
         public string Name { get; private set; }
 
-        public ApprovalResponse ApproveExpense(IExpenseReport expenseReport)
+        public HandleResponse Handle(IEvent expenseReport)
         {
             return expenseReport.Total > _approvalLimit 
-                    ? ApprovalResponse.BeyondApprovalLimit 
-                    : ApprovalResponse.Approved;
+                    ? HandleResponse.BeyondApprovalLimit 
+                    : HandleResponse.Approved;
         }
 
         private readonly Decimal _approvalLimit;
