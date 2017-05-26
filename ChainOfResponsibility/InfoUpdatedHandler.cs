@@ -13,7 +13,7 @@ namespace Approval
         public InfoUpdatedHandler(IHandle expenseApprover)
         {
             _approver = expenseApprover;
-            _next = EndOfChainExpenseHandler.Instance;
+            _next = EndOfChainHandler.Instance;
         }
 
         public HandleResponse Handle(IEvent expenseReport)

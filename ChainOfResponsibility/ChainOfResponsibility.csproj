@@ -48,12 +48,9 @@
     <Compile Include="Common\UIElement.cs" />
     <Compile Include="Common\InfoUpdatedEvent.cs" />
     <Compile Include="Common\Interfaces.cs" />
-    <Compile Include="EndOfChainExpenseHandler.cs" />
-    <Compile Include="ExpenseHandler.cs" />
+    <Compile Include="EndOfChainHandler.cs" />
+    <Compile Include="InfoUpdatedHandler.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

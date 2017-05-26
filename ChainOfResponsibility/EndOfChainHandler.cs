@@ -3,11 +3,11 @@ using ApprovalCommon;
 
 namespace Approval
 {
-    class EndOfChainExpenseHandler : IInfoUpdatedHandler
+    class EndOfChainHandler : IInfoUpdatedHandler
     {
-        private EndOfChainExpenseHandler() { }
+        private EndOfChainHandler() { }
 
-        public static EndOfChainExpenseHandler Instance
+        public static EndOfChainHandler Instance
         {
             get { return _instance; }
         }
@@ -22,6 +22,6 @@ namespace Approval
             throw new InvalidOperationException("End of chain handler must be the end of the chain!");
         }
 
-        private static readonly EndOfChainExpenseHandler _instance = new EndOfChainExpenseHandler();
+        private static readonly EndOfChainHandler _instance = new EndOfChainHandler();
     }
 }
