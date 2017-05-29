@@ -1,7 +1,7 @@
 ﻿using System;
 using ApprovalCommon;
 
-namespace Approval
+namespace ChainOfResponsibilityPattern
 {
     class MainApp
     {

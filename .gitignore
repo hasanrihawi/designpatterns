@@ -3,9 +3,6 @@
 ################################################################################
 
 /AdapterPattern/bin/Debug/TestResults
-/AdapterPattern/bin/Debug
-/AdapterPattern/obj/Debug
-/Bridge-Example/bin/Debug
-/Bridge-Example/obj/x86/Debug
-/ChainOfResponsibility/bin/Debug
-/ChainOfResponsibility/obj/x86/Debug
+*/bin/Debug/*
+*/obj/x86/Debug/*
+*/obj/Debug/*

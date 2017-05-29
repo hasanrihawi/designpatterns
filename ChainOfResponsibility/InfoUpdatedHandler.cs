@@ -1,6 +1,6 @@
 ﻿using ApprovalCommon;
 
-namespace Approval
+namespace ChainOfResponsibilityPattern
 {
     interface IInfoUpdatedHandler
     {
